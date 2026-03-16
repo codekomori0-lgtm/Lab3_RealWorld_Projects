@@ -1,0 +1,24 @@
+SEED_NUM = 3
+FAVORITE_ARTIST = "Jacques Arcadelt"
+
+CONTROL_NUM = max(1, SEED_NUM)
+
+power = CONTROL_NUM * len(FAVORITE_ARTIST)
+
+# For comparison with main.py, these match the same concepts.
+initial_signal_strength = 0
+base_case_condition = "power <= 0"
+
+def signal_shutdown(power, count=0):
+    print("Signal Strength:", power)
+
+    if power <= 0:
+        return count
+
+    return signal_shutdown(power-1, count+1)
+
+total_calls = signal_shutdown(power)
+
+print("Initial Signal Strength:", initial_signal_strength)
+print("Base Case Condition:", base_case_condition)
+print("Total Recursive Calls:", total_calls)
